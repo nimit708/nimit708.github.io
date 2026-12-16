@@ -42,7 +42,9 @@ export const projects = [
       'Microsoft OAuth login, consent controls and audit activity for enterprise use.',
     ],
     stack: ['OpenAI GPT-5.6', 'Slack', 'Jira', 'Confluence', 'Outlook', 'Microsoft OAuth'],
-    links: [] as { label: string; href: string }[],
+    links: [
+      { label: 'Read the build write-up on Medium', href: 'https://medium.com/@sharma.nimit/building-opspilot-an-ai-operations-copilot-for-engineering-teams-with-openai-codex-b9fb025efcd2' },
+    ],
   },
   {
     slug: 'interview-edge',
@@ -55,11 +57,13 @@ export const projects = [
       'Generates realistic interview questions tailored to your CV and the job description.',
       'You answer out loud, using your voice.',
       'Gives personalised feedback and a performance score.',
-      'Built with my university friend Isabelle Hall.',
+      'Built with a university friend.',
       'Next: multilingual practice, and behavioural, technical and situational question sets.',
     ],
     stack: ['Amazon Nova', 'AWS', 'Voice input'],
-    links: [] as { label: string; href: string }[],
+    links: [
+      { label: 'Project write-up on AWS Builder Center', href: 'https://builder.aws.com/content/3AzBsrk9Hx7edqMoArqz0fsQ1vK/aws-nova-challenge-interview-edge' },
+    ],
   },
   {
     slug: 'zero-incident',

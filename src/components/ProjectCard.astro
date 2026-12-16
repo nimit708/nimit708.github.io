@@ -7,5 +7,6 @@ const { p } = Astro.props;
   <h3>{p.title}</h3>
   <p class="muted" style="font-size:14px;margin-bottom:8px">{p.when}</p>
   <p>{p.summary}</p>
+  {p.links?.length > 0 && <p style="margin:0 0 16px">{p.links.map((l: any) => <a href={l.href} style="margin-right:16px;display:inline-block">{l.label} →</a>)}</p>}
   <ul class="chips">{p.stack.map((s: string) => <li>{s}</li>)}</ul>
 </article>
