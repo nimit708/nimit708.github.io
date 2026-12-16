@@ -32,7 +32,7 @@ Write in Markdown here.
 Push to `main` and the site rebuilds itself.
 
 ## Deploy (free, GitHub Pages)
-1. Push this folder to a GitHub repo.
+1. This repo is `nimit708.github.io`, so it is served at https://nimit708.github.io/.
 2. In the repo: Settings → Pages → Source: **GitHub Actions**.
 3. Each push to `main` deploys via `.github/workflows/deploy.yml`.
 4. For a custom domain, add it under Settings → Pages, add `public/CNAME` with the domain, and set `site` in `astro.config.mjs` and the URL in `public/robots.txt`.
