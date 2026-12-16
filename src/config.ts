@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Nimit Sharma',
   title: 'Nimit Sharma · DevOps Engineer',
-  headline: 'DevOps engineer building GenAI tools for cloud operations',
+  headline: 'DevOps for what’s next: GenAI, quantum, and AWS in between',
   description:
     'Nimit Sharma is an AVP-level DevOps engineer in the UK, writing about AWS platform engineering, CI/CD, resilience and GenAI for operations.',
   location: 'Salford, UK',
