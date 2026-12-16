@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { projects } from '../data';
 ---
-<Base title="Projects" description="Projects by Nimit Sharma: Zero Incident (AWS AI Challenge semi-finalist), Blue-Green releases, cloud anti-virus integration and resilience testing with AWS FIS.">
+<Base title="Projects" description="Personal and hackathon projects by Nimit Sharma, including Zero Incident, an AWS 10,000 AI Challenge semi-finalist.">
   <div class="band" style="padding:56px 0 48px">
     <div class="wrap">
       <h1 style="margin-bottom:12px">Projects</h1>
-      <p class="lead muted" style="max-width:40em;margin:0">Platform work from banking and side projects with GenAI. Work projects are described at a high level only.</p>
+      <p class="lead muted" style="max-width:40em;margin:0">Personal and hackathon projects, mostly GenAI for cloud operations. For my day-job work, see the <a href="/resume/">resume</a>.</p>
     </div>
   </div>
   <section style="padding-top:48px">
@@ -19,10 +19,12 @@ import { projects } from '../data';
             <p class="muted" style="font-size:14px">{p.when}</p>
             <p>{p.summary}</p>
             <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
+            {p.links.length > 0 && <p style="margin-top:16px">{p.links.map((l) => <a href={l.href} style="margin-right:16px">{l.label} →</a>)}</p>}
           </div>
           <ul style="margin:0;padding-left:1.1em">{p.points.map((pt) => <li style="margin:.4em 0">{pt}</li>)}</ul>
         </article>
       ))}
+      <p class="muted">More hackathon projects coming soon.</p>
     </div>
   </section>
 </Base>

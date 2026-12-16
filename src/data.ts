@@ -1,10 +1,11 @@
 export const stats = [
   { n: '5 yrs', l: 'in banking technology' },
-  { n: '6–8h → 2–3h', l: 'release time after Blue-Green' },
+  { n: '6–8h → 2–3h', l: 'release time, after Blue-Green' },
   { n: '13–14', l: 'feature teams supported' },
   { n: 'Semi-finalist', l: 'AWS 10,000 AI Challenge' },
 ];
 
+// Personal and hackathon projects only. Add new ones to this list.
 export const projects = [
   {
     slug: 'zero-incident',
@@ -21,49 +22,16 @@ export const projects = [
       'Real-time observability shows every detection, decision and action as it happens.',
     ],
     stack: ['Amazon Bedrock', 'Lambda', 'Step Functions', 'CloudWatch', 'Python'],
+    links: [] as { label: string; href: string }[], // e.g. { label: 'GitHub', href: '...' }
   },
-  {
-    slug: 'blue-green',
-    title: 'Blue-Green releases for UK Mortgages',
-    when: 'Barclays · 2023 – present',
-    tag: 'Zero-downtime delivery',
-    summary:
-      'End-to-end Blue-Green deployment pipelines for the Mortgage Application Experience: deploy to the passive stack, then go live by switching traffic.',
-    points: [
-      'Traffic moves between stacks through Route 53 A-record changes driven by Jenkins.',
-      'Release time fell from 6–8 hours to 2–3 hours, with no out-of-hours release windows.',
-      'Rollback is near-instant: switch traffic back to the previous stack.',
-      'NLB certificates are created, attached and renewed automatically by the pipeline.',
-    ],
-    stack: ['Jenkins', 'Route 53', 'CloudFormation', 'NLB', 'ECS'],
-  },
-  {
-    slug: 'anti-virus',
-    title: 'First cloud anti-virus integration at the bank',
-    when: 'Barclays · co-delivered',
-    tag: 'Security',
-    summary:
-      'The first third-party anti-virus integration on cloud across Barclays, protecting uploaded documents from threats. Now reused by other teams.',
-    points: [
-      'Onboarded the vendor’s binaries into the bank’s internal environment.',
-      'Deployed them on ECS for document threat protection.',
-      'Built so other teams could adopt the same implementation.',
-    ],
-    stack: ['ECS', 'S3', 'CloudFormation', 'Jenkins'],
-  },
-  {
-    slug: 'resilience',
-    title: 'Resilience testing with AWS FIS',
-    when: 'Barclays · 2026',
-    tag: 'Reliability',
-    summary:
-      'Set up fault-injection testing for the mortgage platform, so failure modes are found in controlled experiments rather than in production.',
-    points: [
-      'Experiments built on AWS Fault Injection Service against non-production stacks.',
-      'Paired with CloudWatch dashboards to see the blast radius and recovery.',
-    ],
-    stack: ['AWS FIS', 'CloudWatch', 'CloudFormation'],
-  },
+];
+
+// Short, high-level summary of day-job work for the About section.
+export const workHighlights = [
+  'Zero-downtime Blue-Green releases for the UK Mortgages platform',
+  'Reusable AWS and Jenkins foundations used by 13–14 feature teams',
+  'Security and reliability work, including cloud compliance and resilience testing',
+  'Mentoring graduate engineers',
 ];
 
 export const experience = [

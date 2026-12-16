@@ -14,7 +14,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, 
   </div>
   <section style="padding-top:32px">
     <div class="wrap">
-      <PostList posts={posts} />
+      {posts.length ? <PostList posts={posts} /> : <p class="muted">First posts coming soon.</p>}
       <AdSlot wide />
     </div>
   </section>

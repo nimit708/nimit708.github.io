@@ -1,0 +1,32 @@
+---
+// Hero illustration: the Zero Incident loop — detect, reason, fix, learn.
+const steps = [
+  { x: 280, y: 60,  t: 'Detect', s: 'CloudWatch signal' },
+  { x: 480, y: 210, t: 'Reason', s: 'Amazon Bedrock' },
+  { x: 280, y: 360, t: 'Remediate', s: 'Scoped Lambda' },
+  { x: 80,  y: 210, t: 'Learn', s: 'Knowledge base' },
+];
+---
+<svg viewBox="0 0 560 420" role="img" aria-labelledby="zi-t">
+  <title id="zi-t">Zero Incident: an AWS issue is detected, reasoned about with Amazon Bedrock, fixed by a scoped Lambda, and the fix is learned for next time, all orchestrated by Step Functions</title>
+  <defs><marker id="zar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ff8fa3"/></marker></defs>
+  <circle cx="280" cy="210" r="150" fill="none" stroke="#3a2a42" stroke-width="2"/>
+  <circle cx="280" cy="210" r="150" fill="none" stroke="#ff8fa3" stroke-width="4" stroke-dasharray="70 872" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 280 210" to="360 280 210" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M360 95 Q 430 120 455 160" stroke="#ff8fa3" stroke-width="2.5" fill="none" marker-end="url(#zar)"/>
+  <path d="M455 265 Q 430 300 360 325" stroke="#ff8fa3" stroke-width="2.5" fill="none" marker-end="url(#zar)"/>
+  <path d="M200 325 Q 130 300 105 265" stroke="#ff8fa3" stroke-width="2.5" fill="none" marker-end="url(#zar)"/>
+  <path d="M105 160 Q 130 120 200 95" stroke="#ff8fa3" stroke-width="2.5" fill="none" marker-end="url(#zar)"/>
+  <rect x="200" y="182" width="160" height="56" rx="14" fill="#2e1f36" stroke="#8f7aa8" stroke-width="1.5"/>
+  <text x="280" y="207" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="15" font-weight="600" fill="#fff">Step Functions</text>
+  <text x="280" y="226" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#c9b8d3">deterministic flow</text>
+  {steps.map((st) => (
+    <g>
+      <rect x={st.x - 72} y={st.y - 30} width="144" height="60" rx="16" fill="#231629" stroke="#ff8fa3" stroke-width="2"/>
+      <text x={st.x} y={st.y - 4} text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="17" font-weight="600" fill="#fff">{st.t}</text>
+      <text x={st.x} y={st.y + 16} text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#ff8fa3">{st.s}</text>
+    </g>
+  ))}
+</svg>
+<style>@media (prefers-reduced-motion: reduce){ svg animateTransform{display:none} }</style>

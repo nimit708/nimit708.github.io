@@ -1,11 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import BlueGreen from '../components/BlueGreen.astro';
+import ZeroIncident from '../components/ZeroIncident.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
 import { SITE } from '../config';
-import { stats, projects } from '../data';
+import { stats, projects, workHighlights } from '../data';
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
@@ -15,24 +15,37 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
     <div class="wrap">
       <div>
         <p class="muted" style="margin:0 0 12px">{SITE.name} · AVP DevOps Engineer · {SITE.location}</p>
-        <h1>I ship banking software with <b>zero downtime</b>.</h1>
-        <p class="lead">Five years in banking technology, building AWS platforms, Jenkins pipelines and Blue-Green releases for Barclays UK Mortgages. I write about DevOps, cloud reliability and using GenAI to run infrastructure.</p>
+        <h1>DevOps engineer teaching infrastructure to <b>fix itself</b>.</h1>
+        <p class="lead">By day I build AWS platforms and CI/CD in banking. On the side I build GenAI tools for operations, like Zero Incident, a semi-finalist in the AWS 10,000 AI Challenge. I write about DevOps, cloud and AI.</p>
         <div class="btns">
           <a class="btn primary" href="/projects/">See my projects</a>
           <a class="btn ghost" href="/resume/">Read my resume</a>
           <a class="btn ghost" href="/blog/">Read the blog</a>
         </div>
       </div>
-      <BlueGreen />
-    </div>
-    <div class="wrap full">
-      <div class="stats">{stats.map((s) => <div><b>{s.n}</b><span>{s.l}</span></div>)}</div>
+      <ZeroIncident />
     </div>
   </div>
 
-  <section>
+  <section id="about">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 64px">
+      <div>
+        <h2>About me</h2>
+        <p>I’m an AVP-level DevOps engineer at Barclays UK Mortgages with five years in banking technology. I work across AWS platform engineering, Jenkins CI/CD automation, secure releases and production reliability.</p>
+        <p>I studied Computer Systems Engineering at The University of Manchester and completed Caltech CTME’s Post Graduate Program in Cloud Computing.</p>
+        <p class="muted" style="font-size:15px">Day-job highlights</p>
+        <ul style="padding-left:1.1em;margin:0">{workHighlights.map((w) => <li style="margin:.35em 0">{w}</li>)}</ul>
+        <p><a href="/resume/">Full resume →</a></p>
+      </div>
+      <div class="stats" style="border-top:0;margin:0;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px">
+        {stats.map((s) => <div style="border-top:1px solid var(--line)"><b style="color:var(--ink)">{s.n}</b><span style="color:var(--soft)">{s.l}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
     <div class="wrap">
-      <div class="head"><h2>Selected projects</h2><a href="/projects/">All project details →</a></div>
+      <div class="head"><h2>Projects</h2><a href="/projects/">Project details →</a></div>
       <div class="grid">{projects.slice(0, 3).map((p) => <ProjectCard p={p} />)}</div>
     </div>
   </section>
@@ -40,7 +53,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   <section style="padding-top:0">
     <div class="wrap">
       <div class="head"><h2>Latest writing</h2><a href="/blog/">All posts →</a></div>
-      <PostList posts={posts} />
+      {posts.length ? <PostList posts={posts} /> : <p class="muted">First posts coming soon.</p>}
     </div>
   </section>
 

@@ -26,7 +26,7 @@ const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month:
     <aside class="side">
       <div class="card">
         <h3>About the author</h3>
-        <p>{SITE.name} is an AVP DevOps engineer at Barclays UK Mortgages, working on AWS, Jenkins and zero-downtime releases.</p>
+        <p>{SITE.name} is an AVP DevOps engineer at Barclays UK Mortgages, writing about AWS, CI/CD and GenAI for operations.</p>
         <a href="/resume/">Read the resume →</a>
       </div>
       {post.data.tags.length > 0 && <ul class="chips">{post.data.tags.map((t) => <li>{t}</li>)}</ul>}
