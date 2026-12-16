@@ -8,7 +8,7 @@ export const SITE = {
   location: 'Salford, UK',
   email: 'sharmanimit18@outlook.com',
   linkedin: 'https://www.linkedin.com/in/nimitsharma708',
-  github: '', // e.g. 'https://github.com/your-username' — leave empty to hide
+  github: 'https://github.com/nimit708',
 };
 
 // Ads. Once Google AdSense approves the site, paste your publisher ID here

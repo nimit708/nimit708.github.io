@@ -8,6 +8,25 @@ export const stats = [
 // Personal and hackathon projects only. Add new ones to this list.
 export const projects = [
   {
+    slug: 'quantumops',
+    title: 'QuantumOps',
+    when: 'December 2026',
+    tag: 'Open source · Claude plugin',
+    summary:
+      'CI/CD for quantum code, with post-quantum crypto checks for code and AWS Terraform. A Python CLI, a GitHub Actions gate and a Claude plugin.',
+    points: [
+      'Tests Qiskit circuits on a seeded simulator and tracks their compiled cost (depth, two-qubit gates) against a baseline.',
+      'A pull-request gate posts one report comment and sets pass / warn / fail; reviewed numbers become the new baseline on merge.',
+      'Scans code and AWS Terraform for quantum-vulnerable crypto (RSA, ECC, old TLS) and suggests ML-DSA / ML-KEM fixes by priority.',
+      'Claude plugin commands explain results and draft summaries. Python decides pass or fail; Claude only explains.',
+    ],
+    stack: ['Python', 'Qiskit', 'GitHub Actions', 'Terraform', 'Claude plugin'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/nimit708/quantumops' },
+      { label: 'Launch post', href: '/blog/introducing-quantumops/' },
+    ],
+  },
+  {
     slug: 'zero-incident',
     title: 'Zero Incident',
     when: 'February 2026',

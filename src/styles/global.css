@@ -58,7 +58,7 @@ nav.main a:hover,nav.main a[aria-current]{color:#fff;background:#2e1f36}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* grids & cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
 .card .tag{font-size:13px;color:var(--rose-ink);font-weight:600;margin-bottom:8px}
 .card p{margin:0 0 14px}
