@@ -1,0 +1,14 @@
+---
+import { ADS } from '../config';
+interface Props { slot?: 'inArticle' | 'sidebar'; wide?: boolean; }
+const { slot = 'inArticle', wide = false } = Astro.props;
+const id = ADS.slots[slot];
+---
+{ADS.adsenseClient && id ? (
+  <div class={wide ? 'ad-live wide' : 'ad-live'}>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={ADS.adsenseClient} data-ad-slot={id} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+) : ADS.showPlaceholders ? (
+  <div class={wide ? 'ad wide' : 'ad'} aria-hidden="true">Ad space · turns on once AdSense is set up in src/config.ts</div>
+) : null}

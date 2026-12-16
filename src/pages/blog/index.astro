@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import AdSlot from '../../components/AdSlot.astro';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Blog" description="Nimit Sharma writes about DevOps, AWS, CI/CD, reliability engineering and GenAI for operations.">
+  <div class="band" style="padding:56px 0 48px">
+    <div class="wrap">
+      <h1 style="margin-bottom:12px">Blog</h1>
+      <p class="lead muted" style="max-width:40em;margin:0">Notes from shipping software in a bank: AWS, CI/CD, reliability and GenAI. <a href="/rss.xml">Subscribe by RSS</a>.</p>
+    </div>
+  </div>
+  <section style="padding-top:32px">
+    <div class="wrap">
+      <PostList posts={posts} />
+      <AdSlot wide />
+    </div>
+  </section>
+</Base>

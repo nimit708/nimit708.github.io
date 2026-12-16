@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE } from '../../config';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={post.data.title} description={post.data.description}>
+  <div class="band" style="padding:56px 0 48px">
+    <div class="wrap">
+      <p class="muted" style="margin:0 0 12px"><a href="/blog/">Blog</a> · {date}</p>
+      <h1 style="max-width:20em;margin:0">{post.data.title}</h1>
+    </div>
+  </div>
+  <div class="wrap article">
+    <article class="prose">
+      <Content />
+      <AdSlot wide />
+    </article>
+    <aside class="side">
+      <div class="card">
+        <h3>About the author</h3>
+        <p>{SITE.name} is an AVP DevOps engineer at Barclays UK Mortgages, working on AWS, Jenkins and zero-downtime releases.</p>
+        <a href="/resume/">Read the resume →</a>
+      </div>
+      {post.data.tags.length > 0 && <ul class="chips">{post.data.tags.map((t) => <li>{t}</li>)}</ul>}
+      <AdSlot slot="sidebar" />
+    </aside>
+  </div>
+</Base>

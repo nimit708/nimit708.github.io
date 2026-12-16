@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Privacy policy" description="Privacy policy for this site, including cookies and advertising.">
+  <div class="wrap article" style="grid-template-columns:minmax(0,1fr)">
+    <article class="prose">
+      <h1>Privacy policy</h1>
+      <p>Last updated: 16 December 2026</p>
+      <p>This site is run by {SITE.name}. It does not ask you to create an account and does not collect personal information through forms.</p>
+      <h2>Advertising and cookies</h2>
+      <p>This site may show ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google’s use of advertising cookies lets it and its partners serve ads to you based on your visits to this site and/or other sites on the internet.</p>
+      <p>You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads">Google Ads Settings</a>, or opt out of some third-party vendors’ use of cookies for personalised advertising at <a href="https://www.aboutads.info">aboutads.info</a>.</p>
+      <p>Visitors in the UK and EEA are asked for consent before personalised ads are shown, using a Google-certified consent message.</p>
+      <h2>Analytics and logs</h2>
+      <p>The hosting provider may keep standard server logs (such as IP address and browser type) for security and reliability.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data';
+---
+<Base title="Projects" description="Projects by Nimit Sharma: Zero Incident (AWS AI Challenge semi-finalist), Blue-Green releases, cloud anti-virus integration and resilience testing with AWS FIS.">
+  <div class="band" style="padding:56px 0 48px">
+    <div class="wrap">
+      <h1 style="margin-bottom:12px">Projects</h1>
+      <p class="lead muted" style="max-width:40em;margin:0">Platform work from banking and side projects with GenAI. Work projects are described at a high level only.</p>
+    </div>
+  </div>
+  <section style="padding-top:48px">
+    <div class="wrap" style="display:grid;gap:24px">
+      {projects.map((p) => (
+        <article class="card" id={p.slug} style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px">
+          <div>
+            <div class="tag">{p.tag}</div>
+            <h2 style="font-size:30px">{p.title}</h2>
+            <p class="muted" style="font-size:14px">{p.when}</p>
+            <p>{p.summary}</p>
+            <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
+          </div>
+          <ul style="margin:0;padding-left:1.1em">{p.points.map((pt) => <li style="margin:.4em 0">{pt}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

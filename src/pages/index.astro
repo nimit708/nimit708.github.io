@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BlueGreen from '../components/BlueGreen.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import { SITE } from '../config';
+import { stats, projects } from '../data';
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<Base>
+  <div class="band hero">
+    <div class="wrap">
+      <div>
+        <p class="muted" style="margin:0 0 12px">{SITE.name} · AVP DevOps Engineer · {SITE.location}</p>
+        <h1>I ship banking software with <b>zero downtime</b>.</h1>
+        <p class="lead">Five years in banking technology, building AWS platforms, Jenkins pipelines and Blue-Green releases for Barclays UK Mortgages. I write about DevOps, cloud reliability and using GenAI to run infrastructure.</p>
+        <div class="btns">
+          <a class="btn primary" href="/projects/">See my projects</a>
+          <a class="btn ghost" href="/resume/">Read my resume</a>
+          <a class="btn ghost" href="/blog/">Read the blog</a>
+        </div>
+      </div>
+      <BlueGreen />
+    </div>
+    <div class="wrap full">
+      <div class="stats">{stats.map((s) => <div><b>{s.n}</b><span>{s.l}</span></div>)}</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>Selected projects</h2><a href="/projects/">All project details →</a></div>
+      <div class="grid">{projects.slice(0, 3).map((p) => <ProjectCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>Latest writing</h2><a href="/blog/">All posts →</a></div>
+      <PostList posts={posts} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+      <div>
+        <h2 style="margin-bottom:8px">Let’s talk DevOps, AWS or GenAI.</h2>
+        <p class="muted" style="margin:0">Open to conversations, speaking and collaboration.</p>
+      </div>
+      <div class="btns" style="margin:0">
+        <a class="btn primary" href="/contact/">Get in touch</a>
+        <a class="btn ghost" href={SITE.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { SITE, ADS } from '../config';
+interface Props { title?: string; description?: string; }
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/resume/', label: 'Resume' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/contact/', label: 'Contact' },
+];
+const isCurrent = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
+const canonical = new URL(path, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="claude:search" content="Personal website and tech blog for a DevOps engineer: an online resume, project case studies on AWS and CI/CD, and blog posts. Dark plum design with a Blue-Green deployment illustration. Also called a portfolio or developer homepage." />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@300;400;600&display=swap" rel="stylesheet" />
+  {ADS.adsenseClient && (
+    <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.adsenseClient}`} crossorigin="anonymous"></script>
+  )}
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="/">Nimit<span>.</span>Sharma</a>
+      <nav class="main" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="site band">
+    <div class="wrap">
+      <span>© {new Date().getFullYear()} {SITE.name} · {SITE.location}</span>
+      <span>
+        <a href={SITE.linkedin}>LinkedIn</a> ·
+        {SITE.github && <><a href={SITE.github}>GitHub</a> · </>}
+        <a href="/rss.xml">RSS</a> ·
+        <a href="/privacy/">Privacy</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

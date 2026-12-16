@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Contact" description="How to get in touch with Nimit Sharma.">
+  <div class="band" style="padding:56px 0 72px">
+    <div class="wrap">
+      <h1>Get in touch</h1>
+      <p class="lead muted" style="max-width:36em">For roles, collaborations, speaking or questions about a post, email or message me on LinkedIn.</p>
+      <div class="grid" style="margin-top:32px;max-width:760px">
+        <div class="card"><h3>Email</h3><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
+        <div class="card"><h3>LinkedIn</h3><p><a href={SITE.linkedin}>linkedin.com/in/nimitsharma708</a></p></div>
+      </div>
+    </div>
+  </div>
+</Base>

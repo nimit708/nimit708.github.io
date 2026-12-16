@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { experience, skills, education, extras } from '../data';
+---
+<Base title="Resume" description="Resume of Nimit Sharma, AVP DevOps Engineer at Barclays UK Mortgages: AWS platform engineering, Jenkins CI/CD and zero-downtime releases.">
+  <div class="band" style="padding:56px 0 48px">
+    <div class="wrap">
+      <h1 style="margin-bottom:12px">Resume</h1>
+      <p class="lead muted" style="max-width:46em;margin:0">AVP-level DevOps engineer with 5 years in banking technology, specialising in AWS platform engineering, Jenkins CI/CD automation and secure, zero-downtime releases for broker-facing mortgage platforms. Delivered the Blue-Green release system for Barclays UK Mortgages and the first third-party anti-virus integration on cloud in the bank. AWS 10,000 AI Challenge semi-finalist.</p>
+    </div>
+  </div>
+  <section style="padding-top:48px">
+    <div class="wrap cv">
+      <div>
+        <h2>Experience</h2>
+        {experience.map((e) => (
+          <div>
+            <p class="org">{e.org} <span class="muted" style="font-size:16px">· {e.place}</span></p>
+            {e.roles.map((r) => (
+              <div class="role">
+                <h3 style="margin:0">{r.title}</h3>
+                <div class="when">{r.when}</div>
+                <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <dl class="kv">{skills.map((s) => <><dt>{s.k}</dt><dd>{s.v}</dd></>)}</dl>
+        <h2 style="margin-top:40px">Education</h2>
+        <dl class="kv">{education.map((e) => <><dt>{e.title}</dt><dd>{e.org} · {e.when}<br />{e.note}</dd></>)}</dl>
+        <h2 style="margin-top:40px">Also</h2>
+        <dl class="kv">{extras.map((s) => <><dt>{s.k}</dt><dd>{s.v}</dd></>)}</dl>
+        <div class="btns"><a class="btn primary" href="/contact/">Contact me</a><a class="btn ghost" style="color:var(--ink);border-color:var(--line)" href={SITE.linkedin}>LinkedIn</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
