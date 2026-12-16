@@ -5,7 +5,7 @@ date: 2026-12-15
 tags: [Quantum, DevOps, Post-quantum cryptography, AWS, Claude]
 ---
 
-I’ve just released **QuantumOps**, an open-source tool that brings the DevOps habits we take for granted (tests on every push, a gate on every pull request, a baseline that only moves when someone reviews it) to two places that usually don’t have them:
+I’ve just released **QuantumOps**, now live on the Claude plugin marketplace (plugin version 0.2.5). It’s an open-source tool that brings the DevOps habits we take for granted (tests on every push, a gate on every pull request, a baseline that only moves when someone reviews it) to two places that usually don’t have them:
 
 1. **Quantum code.** Qiskit circuits get edited like any other code, but nobody notices when a change quietly doubles the number of two-qubit gates.
 2. **Post-quantum readiness.** Most teams know RSA and elliptic-curve crypto will have to go eventually. Few know *where* it sits in their code and infrastructure today.
@@ -76,7 +76,7 @@ The same report is posted as a Markdown comment on the pull request.
 
 ## Where Claude fits in
 
-QuantumOps ships as a Claude plugin with four commands:
+QuantumOps is live on the Claude plugin marketplace, at version 0.2.5. The plugin has four commands:
 
 - `/qops-init` sets up QuantumOps and the GitHub Actions gate in the current repo. It never overwrites files.
 - `/qops-check` runs everything locally and explains the result in plain English.
@@ -95,7 +95,7 @@ qops init       # adds qops.yaml, an example circuit and the GitHub Actions gate
 qops check      # simulator tests + circuit metrics vs baseline + PQC scan
 ```
 
-To use the Claude plugin in Claude Code:
+For the Claude plugin, find **QuantumOps** in Claude’s plugin marketplace, or add it straight from GitHub in Claude Code:
 
 ```text
 /plugin marketplace add nimit708/quantumops
