@@ -27,6 +27,41 @@ export const projects = [
     ],
   },
   {
+    slug: 'ops-pilot',
+    title: 'Ops Pilot',
+    when: 'August 2026',
+    tag: 'OpenAI Build Week hackathon',
+    summary:
+      'An AI workflow assistant that turns engineering conversations into structured operational actions, with humans always in control through an approval step.',
+    points: [
+      'Reads messages from configured Slack channels.',
+      'A configurable GPT-5.6 model identifies actionable work, severity, ownership and the workflows needed.',
+      'Creates reviewable proposals for Jira, Slack triage, Outlook and Confluence before any action runs.',
+      'Generates meeting notes and resolved-incident write-ups, ready to publish to Confluence.',
+      'Produces end-of-day summaries, sent manually or by a timezone-aware 5 PM scheduler.',
+      'Microsoft OAuth login, consent controls and audit activity for enterprise use.',
+    ],
+    stack: ['OpenAI GPT-5.6', 'Slack', 'Jira', 'Confluence', 'Outlook', 'Microsoft OAuth'],
+    links: [] as { label: string; href: string }[],
+  },
+  {
+    slug: 'interview-edge',
+    title: 'Interview Edge',
+    when: 'April 2026',
+    tag: 'Amazon Nova AI Hackathon',
+    summary:
+      'A free AI mock-interview coach: upload your CV and a job description, answer tailored questions by voice, and get personalised feedback and a score.',
+    points: [
+      'Generates realistic interview questions tailored to your CV and the job description.',
+      'You answer out loud, using your voice.',
+      'Gives personalised feedback and a performance score.',
+      'Built with my university friend Isabelle Hall.',
+      'Next: multilingual practice, and behavioural, technical and situational question sets.',
+    ],
+    stack: ['Amazon Nova', 'AWS', 'Voice input'],
+    links: [] as { label: string; href: string }[],
+  },
+  {
     slug: 'zero-incident',
     title: 'Zero Incident',
     when: 'February 2026',

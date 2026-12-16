@@ -5,7 +5,7 @@ const blocks = ['Lambda', 'Step Functions', 'ECS', 'KMS'];
 const wires = [342, 372, 402];
 ---
 <svg viewBox="0 0 560 432" role="img" aria-labelledby="st-t">
-  <title id="st-t">Three layers: GenAI with Amazon Bedrock on top, the AWS cloud with Lambda, Step Functions, ECS and KMS in between, and quantum circuits with quantum-safe ML-DSA crypto underneath</title>
+  <title id="st-t">Three layers: GenAI with Amazon Bedrock, Amazon Nova and GPT on top, the AWS cloud with Lambda, Step Functions, ECS and KMS in between, and quantum circuits with quantum-safe ML-DSA crypto underneath</title>
   <defs>
     <filter id="st-glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
   </defs>
@@ -13,8 +13,8 @@ const wires = [342, 372, 402];
   <!-- GenAI layer -->
   <rect x="10" y="10" width="540" height="112" rx="18" fill="#211526" stroke="#3a2a42" stroke-width="2"/>
   <text x="30" y="42" font-family="Inter Tight,sans-serif" font-size="17" font-weight="600" fill="#fff">GenAI</text>
-  <rect x="30" y="68" width="128" height="30" rx="15" fill="#2e1f36" stroke="#8f7aa8"/>
-  <text x="94" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#e8dcee">Amazon Bedrock</text>
+  <rect x="30" y="68" width="146" height="30" rx="15" fill="#2e1f36" stroke="#8f7aa8"/>
+  <text x="103" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#e8dcee">Bedrock · Nova · GPT</text>
   {nodes.slice(1).map(([x, y], i) => <line x1={nodes[i][0]} y1={nodes[i][1]} x2={x} y2={y} stroke="#5b4a63" stroke-width="1.5"/>)}
   <line x1="200" y1="48" x2="305" y2="42" stroke="#5b4a63" stroke-width="1.5"/>
   <line x1="360" y1="84" x2="470" y2="90" stroke="#5b4a63" stroke-width="1.5"/>
