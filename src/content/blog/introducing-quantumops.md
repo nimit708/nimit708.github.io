@@ -102,6 +102,35 @@ For the Claude plugin, find **QuantumOps** in Claude’s plugin marketplace, or 
 /plugin install quantumops@quantumops
 ```
 
+## Set it up on your repo
+
+`qops init` adds the config, an example circuit and the workflows, but the gate only works once GitHub is set up too. In order:
+
+1. **Install the package first.** Run the `pip install` line above. The Claude plugin uses the `quantumops` package but never installs anything itself, so do this even if you only plan to use the plugin.
+2. **Run `qops init`** in your repo root. It adds `qops.yaml`, an example circuit and the GitHub Actions workflows, and never overwrites existing files.
+3. **Push to GitHub** and create a label named `accept-regression` (Issues → Labels → New label).
+4. **Let the baseline workflow write.** Go to Settings → Actions → General → Workflow permissions and choose **Read and write permissions**, so merges can update the `qops-data` branch.
+5. **Make the check required.** Protect your default branch (Settings → Branches, or Rules) and require the status check named **`check`** from QuantumOps CI. It runs on every pull request, so docs-only PRs can still merge.
+
+### Add your own circuits
+
+Put a file in `circuits/` that defines:
+
+```python
+NAME = "my_circuit"
+EXPECTED = {"00": 0.5, "11": 0.5}   # outcome -> probability
+TOLERANCE = 0.05                    # max total variation distance
+
+def build() -> QuantumCircuit: ...
+```
+
+If there’s no `circuits/` folder, QuantumOps looks across the whole repo for any `.py` file that imports qiskit and defines `build()`, skipping `test_*` files. A circuit without `EXPECTED` is still measured, but its simulator test is skipped.
+
+### Two more tips
+
+- **Custom crypto rules:** add your own YAML rules and point `pqc.extra_rules_dir` in `qops.yaml` at their folder.
+- **Delete `examples/`** if you copied the QuantumOps repo itself. Those files are deliberately vulnerable, so the demo always has findings.
+
 ## What’s next
 
 On the roadmap for v2:
