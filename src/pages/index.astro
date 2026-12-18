@@ -5,7 +5,7 @@ import StackLayers from '../components/StackLayers.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
 import { SITE } from '../config';
-import { stats, projects, workHighlights } from '../data';
+import { stats, projects } from '../data';
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
@@ -33,8 +33,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
         <h2>About me</h2>
         <p>I’m an AVP-level DevOps engineer at Barclays UK Mortgages with five years in banking technology. I work across AWS platform engineering, Jenkins CI/CD automation, secure releases and production reliability.</p>
         <p>I studied Computer Systems Engineering at The University of Manchester and completed Caltech CTME’s Post Graduate Program in Cloud Computing.</p>
-        <p class="muted" style="font-size:15px">Day-job highlights</p>
-        <ul style="padding-left:1.1em;margin:0">{workHighlights.map((w) => <li style="margin:.35em 0">{w}</li>)}</ul>
+        <p>Outside of tech, I’m a runner, and I’m working towards half marathons. The rest of my spare time goes into hackathons, side projects and writing on this blog.</p>
         <p><a href="/resume/">Full resume →</a></p>
       </div>
       <div class="stats" style="border-top:0;margin:0;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px">

@@ -1,8 +1,8 @@
 export const stats = [
   { n: '5 yrs', l: 'in banking technology' },
-  { n: '6–8h → 2–3h', l: 'release time, after Blue-Green' },
-  { n: '13–14', l: 'feature teams supported' },
+  { n: '4', l: 'side projects shipped' },
   { n: 'Semi-finalist', l: 'AWS 10,000 AI Challenge' },
+  { n: 'v0.2.5', l: 'QuantumOps, live on the Claude plugin marketplace' },
 ];
 
 // Personal and hackathon projects only. Add new ones to this list.
@@ -84,14 +84,6 @@ export const projects = [
   },
 ];
 
-// Short, high-level summary of day-job work for the About section.
-export const workHighlights = [
-  'Zero-downtime Blue-Green releases for the UK Mortgages platform',
-  'Reusable AWS and Jenkins foundations used by 13–14 feature teams',
-  'Security and reliability work, including cloud compliance and resilience testing',
-  'Mentoring graduate engineers',
-];
-
 export const experience = [
   {
     org: 'Barclays',
@@ -103,9 +95,8 @@ export const experience = [
         points: [
           'Deliver DevOps for Barclays UK Mortgages across AWS platform engineering, Jenkins CI/CD automation, secure releases and production reliability.',
           'Worked on delivering the Blue-Green deployment system: releases deploy to the passive stack and go live by switching traffic, giving zero downtime and no out-of-hours release windows.',
-          'Cut release time from 6–8 hours to 2–3 hours, with near-instant rollbacks by switching traffic back to the previous stack.',
           'Oversee 10–12 non-production AWS accounts and support environments, release and product managers by resolving cloud and pipeline issues.',
-          'Support 13–14 feature teams on multi-tenant environments built on reusable CloudFormation modules, Jenkins pipelines and AWS account infrastructure.',
+          'Support feature teams on multi-tenant environments built on reusable CloudFormation modules, Jenkins pipelines and AWS account infrastructure.',
           'Set up resilience testing for the mortgage platform using AWS Fault Injection Service (FIS).',
           'Troubleshoot production issues and mentor graduate engineers onto live project work.',
         ],
