@@ -11,17 +11,17 @@ const wires = [342, 372, 402];
   </defs>
 
   <!-- GenAI layer -->
-  <rect x="10" y="10" width="540" height="112" rx="18" fill="#211526" stroke="#3a2a42" stroke-width="2"/>
+  <rect x="10" y="10" width="540" height="112" rx="18" fill="#0f172a" stroke="#1f2a44" stroke-width="2"/>
   <text x="30" y="42" font-family="Inter Tight,sans-serif" font-size="17" font-weight="600" fill="#fff">GenAI</text>
-  <rect x="30" y="68" width="146" height="30" rx="15" fill="#2e1f36" stroke="#8f7aa8"/>
-  <text x="103" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#e8dcee">Bedrock · Nova · GPT</text>
-  {nodes.slice(1).map(([x, y], i) => <line x1={nodes[i][0]} y1={nodes[i][1]} x2={x} y2={y} stroke="#5b4a63" stroke-width="1.5"/>)}
-  <line x1="200" y1="48" x2="305" y2="42" stroke="#5b4a63" stroke-width="1.5"/>
-  <line x1="360" y1="84" x2="470" y2="90" stroke="#5b4a63" stroke-width="1.5"/>
-  {nodes.map(([x, y], i) => <circle cx={x} cy={y} r={i === 3 ? 8 : 6} fill={i === 3 ? '#ff8fa3' : '#8f7aa8'}/>)}
+  <rect x="30" y="68" width="146" height="30" rx="15" fill="#16213a" stroke="#64748b"/>
+  <text x="103" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#e2e8f0">Bedrock · Nova · GPT</text>
+  {nodes.slice(1).map(([x, y], i) => <line x1={nodes[i][0]} y1={nodes[i][1]} x2={x} y2={y} stroke="#334155" stroke-width="1.5"/>)}
+  <line x1="200" y1="48" x2="305" y2="42" stroke="#334155" stroke-width="1.5"/>
+  <line x1="360" y1="84" x2="470" y2="90" stroke="#334155" stroke-width="1.5"/>
+  {nodes.map(([x, y], i) => <circle cx={x} cy={y} r={i === 3 ? 8 : 6} fill={i === 3 ? '#22d3ee' : '#64748b'}/>)}
 
   <!-- links down -->
-  <g stroke="#ff8fa3" stroke-width="2" stroke-dasharray="4 5">
+  <g stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 5">
     <line x1="250" y1="96" x2="250" y2="196"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.2s" repeatCount="indefinite"/></line>
     <line x1="360" y1="92" x2="360" y2="196"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.2s" repeatCount="indefinite"/></line>
     <line x1="216" y1="290" x2="216" y2="342"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.2s" repeatCount="indefinite"/></line>
@@ -29,45 +29,45 @@ const wires = [342, 372, 402];
   </g>
 
   <!-- AWS cloud layer: the bright one in between -->
-  <rect x="20" y="150" width="520" height="132" rx="20" fill="#ff8fa3" opacity=".22" filter="url(#st-glow)"/>
-  <rect x="10" y="150" width="540" height="132" rx="18" fill="#2e1f36" stroke="#ff8fa3" stroke-width="2"/>
+  <rect x="20" y="150" width="520" height="132" rx="20" fill="#22d3ee" opacity=".22" filter="url(#st-glow)"/>
+  <rect x="10" y="150" width="540" height="132" rx="18" fill="#16213a" stroke="#22d3ee" stroke-width="2"/>
   <text x="30" y="180" font-family="Inter Tight,sans-serif" font-size="17" font-weight="600" fill="#fff">AWS cloud</text>
-  <text x="530" y="180" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="#ff8fa3">CI/CD pipeline</text>
-  <line x1="30" y1="264" x2="530" y2="264" stroke="#5b4a63" stroke-width="3" stroke-linecap="round"/>
-  <line x1="30" y1="264" x2="530" y2="264" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 460">
+  <text x="530" y="180" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="#22d3ee">CI/CD pipeline</text>
+  <line x1="30" y1="264" x2="530" y2="264" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+  <line x1="30" y1="264" x2="530" y2="264" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 460">
     <animate attributeName="stroke-dashoffset" from="500" to="0" dur="3s" repeatCount="indefinite"/>
   </line>
   {blocks.map((b, i) => (
     <g>
-      <line x1={88 + i * 128} y1="240" x2={88 + i * 128} y2="264" stroke="#5b4a63" stroke-width="2"/>
-      <rect x={30 + i * 128} y="198" width="116" height="42" rx="10" fill="#231629" stroke="#8f7aa8"/>
+      <line x1={88 + i * 128} y1="240" x2={88 + i * 128} y2="264" stroke="#334155" stroke-width="2"/>
+      <rect x={30 + i * 128} y="198" width="116" height="42" rx="10" fill="#111a2e" stroke="#64748b"/>
       <text x={88 + i * 128} y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">{b}</text>
     </g>
   ))}
 
   <!-- Quantum layer -->
-  <rect x="10" y="312" width="540" height="112" rx="18" fill="#211526" stroke="#3a2a42" stroke-width="2"/>
+  <rect x="10" y="312" width="540" height="112" rx="18" fill="#0f172a" stroke="#1f2a44" stroke-width="2"/>
   <text x="30" y="344" font-family="Inter Tight,sans-serif" font-size="17" font-weight="600" fill="#fff">Quantum</text>
-  <rect x="30" y="370" width="146" height="30" rx="15" fill="#2e1f36" stroke="#8f7aa8"/>
-  <text x="103" y="390" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#e8dcee">ML-DSA · quantum-safe</text>
-  {wires.map((y) => <line x1="190" y1={y} x2="530" y2={y} stroke="#8f7aa8" stroke-width="1.5"/>)}
-  <rect x="204" y="330" width="24" height="24" rx="4" fill="#231629" stroke="#ff8fa3"/>
+  <rect x="30" y="370" width="146" height="30" rx="15" fill="#16213a" stroke="#64748b"/>
+  <text x="103" y="390" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#e2e8f0">ML-DSA · quantum-safe</text>
+  {wires.map((y) => <line x1="190" y1={y} x2="530" y2={y} stroke="#64748b" stroke-width="1.5"/>)}
+  <rect x="204" y="330" width="24" height="24" rx="4" fill="#111a2e" stroke="#22d3ee"/>
   <text x="216" y="347" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">H</text>
-  <line x1="290" y1="342" x2="290" y2="382" stroke="#ff8fa3" stroke-width="2"/>
-  <circle cx="290" cy="342" r="5" fill="#ff8fa3"/>
-  <circle cx="290" cy="372" r="10" fill="#211526" stroke="#ff8fa3" stroke-width="2"/>
-  <path d="M280 372h20M290 362v20" stroke="#ff8fa3" stroke-width="2"/>
-  <line x1="370" y1="372" x2="370" y2="412" stroke="#ff8fa3" stroke-width="2"/>
-  <circle cx="370" cy="372" r="5" fill="#ff8fa3"/>
-  <circle cx="370" cy="402" r="10" fill="#211526" stroke="#ff8fa3" stroke-width="2"/>
-  <path d="M360 402h20M370 392v20" stroke="#ff8fa3" stroke-width="2"/>
-  <rect x="460" y="360" width="24" height="24" rx="4" fill="#231629" stroke="#ff8fa3"/>
+  <line x1="290" y1="342" x2="290" y2="382" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="290" cy="342" r="5" fill="#22d3ee"/>
+  <circle cx="290" cy="372" r="10" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <path d="M280 372h20M290 362v20" stroke="#22d3ee" stroke-width="2"/>
+  <line x1="370" y1="372" x2="370" y2="412" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="370" cy="372" r="5" fill="#22d3ee"/>
+  <circle cx="370" cy="402" r="10" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+  <path d="M360 402h20M370 392v20" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="460" y="360" width="24" height="24" rx="4" fill="#111a2e" stroke="#22d3ee"/>
   <text x="472" y="377" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">H</text>
   {wires.map((y) => (
     <g>
-      <rect x="504" y={y - 11} width="22" height="22" rx="4" fill="#231629" stroke="#8f7aa8"/>
-      <path d={`M509 ${y + 5} a6 6 0 0 1 12 0`} stroke="#e8dcee" fill="none" stroke-width="1.5"/>
-      <line x1="515" y1={y + 5} x2="521" y2={y - 4} stroke="#e8dcee" stroke-width="1.5"/>
+      <rect x="504" y={y - 11} width="22" height="22" rx="4" fill="#111a2e" stroke="#64748b"/>
+      <path d={`M509 ${y + 5} a6 6 0 0 1 12 0`} stroke="#e2e8f0" fill="none" stroke-width="1.5"/>
+      <line x1="515" y1={y + 5} x2="521" y2={y - 4} stroke="#e2e8f0" stroke-width="1.5"/>
     </g>
   ))}
 </svg>

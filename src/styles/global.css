@@ -1,14 +1,14 @@
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#fbf8fc,#1a0f1f);
-  --band:#1a0f1f;
-  --ink:light-dark(#1a0f1f,#f6eff8);
-  --soft:light-dark(#5b4a63,#c9b8d3);
-  --rose:#ff8fa3;
-  --rose-ink:light-dark(#c2304f,#ff8fa3);
-  --dusk:#8f7aa8;
-  --line:light-dark(#e6dcea,#3a2a42);
-  --card:light-dark(#ffffff,#231629);
+  --bg:light-dark(#f8fafc,#0b1220);
+  --band:#0b1220;
+  --ink:light-dark(#0b1220,#f1f5f9);
+  --soft:light-dark(#334155,#94a3b8);
+  --rose:#22d3ee;
+  --rose-ink:light-dark(#0e7490,#22d3ee);
+  --dusk:#64748b;
+  --line:light-dark(#e2e8f0,#1f2a44);
+  --card:light-dark(#ffffff,#111a2e);
   --w:1240px;
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -21,40 +21,40 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:300;letter-spacing:-.01em}
 h3{font-size:21px;font-weight:600}
 a{color:var(--rose-ink)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-pre{overflow-x:auto;background:#140b18;color:#f6eff8;padding:16px;border-radius:10px;font-size:14px}
+pre{overflow-x:auto;background:#060b16;color:#f1f5f9;padding:16px;border-radius:10px;font-size:14px}
 code{overflow-wrap:anywhere;font-size:.92em}
 img{max-width:100%}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.band{background:var(--band);color:#f6eff8;--soft:#c9b8d3;--rose-ink:#ff8fa3;--line:#3a2a42;--card:#231629}
+.band{background:var(--band);color:#f1f5f9;--soft:#94a3b8;--rose-ink:#22d3ee;--line:#1f2a44;--card:#111a2e}
 section{padding:clamp(48px,8vw,96px) 0}
 .muted{color:var(--soft)}
 
 /* header */
-header.site{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--band) 92%,transparent);backdrop-filter:blur(8px);color:#f6eff8}
+header.site{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--band) 92%,transparent);backdrop-filter:blur(8px);color:#f1f5f9}
 header.site .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:64px}
 .logo{font:600 19px 'Inter Tight',sans-serif;color:#fff;text-decoration:none;margin-right:auto}
 .logo span{color:var(--rose)}
 nav.main{display:flex;gap:4px;flex-wrap:wrap}
-nav.main a{color:#e8dcee;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
-nav.main a:hover,nav.main a[aria-current]{color:#fff;background:#2e1f36}
+nav.main a{color:#e2e8f0;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav.main a:hover,nav.main a[aria-current]{color:#fff;background:#16213a}
 
 /* hero */
 .hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,80px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.hero p.lead{font-size:19px;color:#d9cbe0;max-width:34em}
+.hero p.lead{font-size:19px;color:#cbd5e1;max-width:34em}
 .hero h1 b{font-weight:600;color:var(--rose)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
-.btn.primary{background:var(--rose);color:#1a0f1f}
-.btn.ghost{border:1px solid #6d5a78;color:#f6eff8}
+.btn.primary{background:var(--rose);color:#0b1220}
+.btn.ghost{border:1px solid #475569;color:#f1f5f9}
 .hero .wrap.full{display:block}
 .hero svg{width:100%;height:auto;display:block}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #3a2a42;margin-top:clamp(32px,5vw,56px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #1f2a44;margin-top:clamp(32px,5vw,56px)}
 .stats div{padding:22px 16px 0 0}
 .stats b{display:block;font:300 clamp(24px,3vw,34px)/1.1 'Inter Tight',sans-serif;color:#fff}
-.stats span{font-size:14px;color:#c9b8d3}
+.stats span{font-size:14px;color:#94a3b8}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* grids & cards */
@@ -105,7 +105,7 @@ dl.kv dd{margin:2px 0 0;color:var(--soft)}
 
 footer.site{padding:40px 0;font-size:14px}
 footer.site .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
-footer.site a{color:#e8dcee;margin:0 4px}
+footer.site a{color:#e2e8f0;margin:0 4px}
 
 @media print{header.site,footer.site,.ad,.btns{display:none}.band{background:#fff;color:#000}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
