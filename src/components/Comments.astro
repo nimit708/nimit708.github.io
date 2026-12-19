@@ -1,7 +1,19 @@
 ---
-import { COMMENTS } from '../config';
+import { COMMENTS, SITE } from '../config';
+interface Props { title?: string }
+const { title = '' } = Astro.props;
 const on = Boolean(COMMENTS.categoryId);
 ---
+{!on && (
+  <section class="comments" aria-labelledby="c-h">
+    <h2 id="c-h" style="font-size:26px">Thoughts on this post?</h2>
+    <p class="muted" style="font-size:15px">I’d like to hear them. Reply on LinkedIn or send me an email.</p>
+    <div class="btns" style="margin-top:12px">
+      <a class="btn outline" href={SITE.linkedin}>Message me on LinkedIn</a>
+      <a class="btn outline" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Re: ' + title)}`}>Email me</a>
+    </div>
+  </section>
+)}
 {on && (
   <section class="comments" aria-labelledby="c-h">
     <h2 id="c-h" style="font-size:26px">Likes and comments</h2>

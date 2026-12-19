@@ -1,39 +1,89 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Comments from '../../components/Comments.astro';
-import Newsletter from '../../components/Newsletter.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import Share from '../../components/Share.astro';
 import { SITE } from '../../config';
+import { projects } from '../../data';
+import { getPosts, readingMinutes, fmtLong, type Post } from '../../lib/posts';
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
 }
-const { post } = Astro.props;
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
-const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const { title, description, date, updated, tags, kind } = post.data;
+const project = projects.find((p) => p.slug === post.data.project);
+const url = new URL(`/blog/${post.id}/`, Astro.site);
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': url.href + '#post',
+    mainEntityOfPage: url.href,
+    headline: title,
+    description,
+    datePublished: date.toISOString(),
+    dateModified: (updated ?? date).toISOString(),
+    author: { '@id': new URL('/#person', Astro.site).href },
+    publisher: { '@id': new URL('/#person', Astro.site).href },
+    image: new URL('/og.png', Astro.site).href,
+    articleSection: kind,
+    keywords: tags.join(', '),
+    wordCount: (post.body ?? '').split(/\s+/).filter(Boolean).length,
+    isPartOf: { '@id': new URL('/blog/', Astro.site).href },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: title, item: url.href },
+    ],
+  },
+];
 ---
-<Base title={post.data.title} description={post.data.description}>
+<Base title={title} description={description} type="article" published={date} updated={updated} tags={tags} schema={schema}>
   <div class="band" style="padding:56px 0 48px">
     <div class="wrap">
-      <p class="muted" style="margin:0 0 12px"><a href="/blog/">Blog</a> · {date}</p>
-      <h1 style="max-width:20em;margin:0">{post.data.title}</h1>
+      <p class="muted" style="margin:0 0 12px">
+        <a href="/blog/">Blog</a> · {kind} · <time datetime={date.toISOString()}>{fmtLong(date)}</time> · {readingMinutes(post)} min read
+        {updated && <> · Updated <time datetime={updated.toISOString()}>{fmtLong(updated)}</time></>}
+      </p>
+      <h1 style="max-width:20em;margin:0">{title}</h1>
     </div>
   </div>
   <div class="wrap article">
     <article class="prose">
       <Content />
+      <Share url={url} title={title} />
       <AdSlot wide />
-      <Newsletter />
-      <Comments />
+      <Subscribe />
+      <Comments title={title} />
+      {(newer || older) && (
+        <nav class="pager" aria-label="More posts">
+          {older ? <a href={`/blog/${older.id}/`}><span class="muted">← Older</span>{older.data.title}</a> : <span />}
+          {newer && <a href={`/blog/${newer.id}/`} style="text-align:right"><span class="muted">Newer →</span>{newer.data.title}</a>}
+        </nav>
+      )}
     </article>
     <aside class="side">
+      {project && (
+        <div class="card">
+          <div class="tag">The project</div>
+          <h3 style="margin-top:4px">{project.title}</h3>
+          <p>{project.summary}</p>
+          <a href={`/projects/${project.slug}/`}>Project details →</a>
+        </div>
+      )}
       <div class="card">
         <h3>About the author</h3>
         <p>{SITE.name} is an AVP DevOps engineer at Barclays UK Mortgages, writing about AWS, CI/CD and GenAI for operations.</p>
         <a href="/resume/">Read the resume →</a>
       </div>
-      {post.data.tags.length > 0 && <ul class="chips">{post.data.tags.map((t) => <li>{t}</li>)}</ul>}
+      {tags.length > 0 && <ul class="chips">{tags.map((t) => <li>{t}</li>)}</ul>}
       <AdSlot slot="sidebar" />
     </aside>
   </div>

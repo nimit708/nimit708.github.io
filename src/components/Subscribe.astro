@@ -1,0 +1,16 @@
+---
+// Email signup when Buttondown is set up in src/config.ts; until then, ways to follow that work today.
+import Newsletter from './Newsletter.astro';
+import { NEWSLETTER, SITE } from '../config';
+---
+{NEWSLETTER.buttondownUsername ? <Newsletter /> : (
+  <section class="news card" id="subscribe" aria-labelledby="sub-h">
+    <h2 id="sub-h" style="font-size:26px;margin-bottom:6px">Follow along</h2>
+    <p class="muted" style="margin:0 0 16px">New posts on what I’m building and what’s changing in DevOps, AWS, GenAI and quantum-safe engineering. Pick the way that suits you.</p>
+    <div class="btns" style="margin:0">
+      <a class="btn primary" href="/rss.xml">Subscribe by RSS</a>
+      <a class="btn outline" href={SITE.linkedin}>Follow on LinkedIn</a>
+      <a class="btn outline" href={SITE.github}>Follow on GitHub</a>
+    </div>
+  </section>
+)}

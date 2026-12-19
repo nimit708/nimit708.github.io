@@ -1,22 +1,55 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import Newsletter from '../../components/Newsletter.astro';
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+import Subscribe from '../../components/Subscribe.astro';
+import { KINDS } from '../../content.config';
+import { getPosts } from '../../lib/posts';
+import { SITE } from '../../config';
+const posts = await getPosts();
+const sections = KINDS.map((k) => ({ k, id: k.toLowerCase().replace(/\s+/g, '-'), posts: posts.filter((p) => p.data.kind === k) })).filter((s) => s.posts.length);
+const blogUrl = new URL('/blog/', Astro.site).href;
+const schema = [
+  {
+    '@type': 'Blog',
+    '@id': blogUrl,
+    url: blogUrl,
+    name: `${SITE.name} · Blog`,
+    description: 'Project notes and industry trends from a DevOps engineer: AWS, CI/CD, reliability, GenAI and quantum-safe engineering.',
+    author: { '@id': new URL('/#person', Astro.site).href },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.data.title,
+      url: new URL(`/blog/${p.id}/`, Astro.site).href,
+      datePublished: p.data.date.toISOString(),
+    })),
+  },
+];
 ---
-<Base title="Blog" description="Nimit Sharma writes about DevOps, AWS, CI/CD, reliability engineering and GenAI for operations.">
+<Base title="Blog" description="Nimit Sharma’s blog: notes on his own projects and views on industry trends in DevOps, AWS, CI/CD, GenAI and quantum-safe engineering." schema={schema}>
   <div class="band" style="padding:56px 0 48px">
     <div class="wrap">
       <h1 style="margin-bottom:12px">Blog</h1>
-      <p class="lead muted" style="max-width:40em;margin:0">Notes from shipping software in a bank: AWS, CI/CD, reliability and GenAI. Follow along by <a href="/rss.xml">RSS</a>.</p>
+      <p class="lead muted" style="max-width:40em;margin:0">Notes on the projects I build, and my take on where DevOps, AWS, GenAI and quantum-safe engineering are heading.</p>
+      {sections.length > 1 && (
+        <nav aria-label="Blog sections" style="margin-top:20px">
+          <ul class="chips">
+            {sections.map((s) => <li><a href={`#${s.id}`}>{s.k} ({s.posts.length})</a></li>)}
+            <li><a href="#subscribe">Subscribe</a></li>
+          </ul>
+        </nav>
+      )}
     </div>
   </div>
   <section style="padding-top:32px">
     <div class="wrap">
-      {posts.length ? <PostList posts={posts} /> : <p class="muted">First posts coming soon.</p>}
-      <Newsletter />
+      {sections.length ? sections.map((s) => (
+        <div id={s.id} style="margin-bottom:40px">
+          <h2 style="font-size:28px;margin-bottom:8px">{s.k}</h2>
+          <PostList posts={s.posts} />
+        </div>
+      )) : <p class="muted">First posts coming soon.</p>}
+      <Subscribe />
       <AdSlot wide />
     </div>
   </section>
