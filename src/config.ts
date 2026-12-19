@@ -20,3 +20,18 @@ export const ADS = {
   // Set to false before going live if you are not running ads yet.
   showPlaceholders: true,
 };
+
+// Likes and comments on blog posts, powered by giscus (GitHub Discussions).
+// Fill in categoryId from https://giscus.app once Discussions and the giscus app are set up.
+export const COMMENTS = {
+  repo: 'nimit708/nimit708.github.io',
+  repoId: 'R_kgDOWVTUnA',
+  category: 'Announcements',
+  categoryId: '', // e.g. 'DIC_kwDO...' — comments stay hidden until this is set
+};
+
+// Weekly newsletter, powered by Buttondown. Put your Buttondown username here
+// once the account exists — the signup form stays hidden until then.
+export const NEWSLETTER = {
+  buttondownUsername: '',
+};

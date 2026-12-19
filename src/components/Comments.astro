@@ -1,0 +1,25 @@
+---
+import { COMMENTS } from '../config';
+const on = Boolean(COMMENTS.categoryId);
+---
+{on && (
+  <section class="comments" aria-labelledby="c-h">
+    <h2 id="c-h" style="font-size:26px">Likes and comments</h2>
+    <p class="muted" style="font-size:15px">React with 👍 or ❤️, or leave a comment. You sign in with GitHub; comments are stored in this site’s GitHub Discussions.</p>
+    <script src="https://giscus.app/client.js"
+      data-repo={COMMENTS.repo}
+      data-repo-id={COMMENTS.repoId}
+      data-category={COMMENTS.category}
+      data-category-id={COMMENTS.categoryId}
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="preferred_color_scheme"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async></script>
+  </section>
+)}

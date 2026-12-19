@@ -109,3 +109,13 @@ footer.site a{color:#e8dcee;margin:0 4px}
 
 @media print{header.site,footer.site,.ad,.btns{display:none}.band{background:#fff;color:#000}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* newsletter + comments */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.news{margin:40px 0}
+.news-form{display:flex;gap:10px;flex-wrap:wrap}
+.news-form input[type=email]{flex:1 1 220px;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font:16px Inter,sans-serif}
+.news-form input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.news-form button{border:0;cursor:pointer}
+.comments{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.news h2,.comments h2{margin-top:0}

@@ -1,0 +1,16 @@
+---
+import { NEWSLETTER } from '../config';
+const u = NEWSLETTER.buttondownUsername;
+---
+{u && (
+  <section class="news card" aria-labelledby="n-h">
+    <h2 id="n-h" style="font-size:26px;margin-bottom:6px">Get the weekly newsletter</h2>
+    <p class="muted" style="margin:0 0 16px">One email every week: that week’s posts on DevOps, AWS, GenAI and quantum-safe engineering, plus one link worth reading. Unsubscribe any time.</p>
+    <form action={`https://buttondown.com/api/emails/embed-subscribe/${u}`} method="post" target="_blank" class="news-form">
+      <label for="n-email" class="sr">Email address</label>
+      <input id="n-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+      <input type="hidden" name="tag" value="weekly" />
+      <button type="submit" class="btn primary">Subscribe weekly</button>
+    </form>
+  </section>
+)}
