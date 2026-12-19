@@ -1,8 +1,17 @@
 ---
 import '../styles/global.css';
 import { SITE, ADS } from '../config';
-interface Props { title?: string; description?: string; }
-const { title, description = SITE.description } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article' | 'profile';
+  published?: Date;
+  updated?: Date;
+  tags?: string[];
+  schema?: Record<string, unknown>[]; // extra JSON-LD for search engines
+  noindex?: boolean;
+}
+const { title, description = SITE.description, type = 'website', published, updated, tags = [], schema = [], noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const path = Astro.url.pathname;
 const nav = [
@@ -14,6 +23,16 @@ const nav = [
 ];
 const isCurrent = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
 const canonical = new URL(path, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).href,
+  name: SITE.name,
+  url: new URL('/', Astro.site).href,
+  jobTitle: 'AVP DevOps Engineer',
+  sameAs: [SITE.linkedin, SITE.github].filter(Boolean),
+};
+const ld = { '@context': 'https://schema.org', '@graph': [person, ...schema] };
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -24,9 +43,27 @@ const canonical = new URL(path, Astro.site);
   <meta name="claude:search" content="Personal website and tech blog for a DevOps engineer: an online resume, project case studies on AWS and CI/CD, and blog posts. Dark navy design with cyan accents with a three-layer illustration of GenAI, the AWS cloud and quantum computing. Also called a portfolio or developer homepage." />
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="author" content={SITE.name} />
+  <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${SITE.name} · DevOps, AWS, GenAI and quantum`} />
+  <meta property="og:locale" content="en_GB" />
+  {published && <meta property="article:published_time" content={published.toISOString()} />}
+  {(updated ?? published) && <meta property="article:modified_time" content={(updated ?? published)!.toISOString()} />}
+  {type === 'article' && <meta property="article:author" content={SITE.linkedin} />}
+  {tags.map((t) => <meta property="article:tag" content={t} />)}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -37,6 +74,7 @@ const canonical = new URL(path, Astro.site);
   )}
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap">
       <a class="logo" href="/">Nimit<span>.</span>Sharma</a>
@@ -45,13 +83,14 @@ const canonical = new URL(path, Astro.site);
       </nav>
     </div>
   </header>
-  <main><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
   <footer class="site band">
     <div class="wrap">
       <span>© {new Date().getFullYear()} {SITE.name} · {SITE.location}</span>
       <span>
         <a href={SITE.linkedin}>LinkedIn</a> ·
         {SITE.github && <><a href={SITE.github}>GitHub</a> · </>}
+        <a href="/blog/#subscribe">Subscribe</a> ·
         <a href="/rss.xml">RSS</a> ·
         <a href="/privacy/">Privacy</a>
       </span>

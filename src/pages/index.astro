@@ -1,16 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StackLayers from '../components/StackLayers.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { getPosts } from '../lib/posts';
 import { SITE } from '../config';
 import { stats, projects } from '../data';
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const posts = (await getPosts()).slice(0, 3);
+const home = new URL('/', Astro.site).href;
+const schema = [
+  { '@type': 'WebSite', '@id': home + '#site', url: home, name: SITE.name, description: SITE.description, publisher: { '@id': home + '#person' } },
+  { '@type': 'ProfilePage', url: home, mainEntity: { '@id': home + '#person' } },
+];
 ---
-<Base>
+<Base type="profile" schema={schema}>
   <div class="band hero">
     <div class="wrap">
       <div>
@@ -53,6 +57,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
     <div class="wrap">
       <div class="head"><h2>Latest writing</h2><a href="/blog/">All posts →</a></div>
       {posts.length ? <PostList posts={posts} /> : <p class="muted">First posts coming soon.</p>}
+      <Subscribe />
     </div>
   </section>
 

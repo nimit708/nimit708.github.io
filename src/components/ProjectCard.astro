@@ -4,7 +4,7 @@ const { p } = Astro.props;
 ---
 <article class="card" id={p.slug}>
   <div class="tag">{p.tag}</div>
-  <h3>{p.title}</h3>
+  <h3><a href={`/projects/${p.slug}/`} style="color:inherit">{p.title}</a></h3>
   <p class="muted" style="font-size:14px;margin-bottom:8px">{p.when}</p>
   <p>{p.summary}</p>
   {p.links?.length > 0 && <p style="margin:0 0 16px">{p.links.map((l: any) => <a href={l.href} style="margin-right:16px;display:inline-block">{l.label} →</a>)}</p>}

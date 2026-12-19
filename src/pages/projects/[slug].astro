@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { projects } from '../../data';
+import { getPosts } from '../../lib/posts';
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const posts = (await getPosts()).filter((post) => post.data.project === p.slug);
+const url = new URL(`/projects/${p.slug}/`, Astro.site).href;
+const code = p.links.find((l) => l.href.includes('github.com'));
+const schema = [
+  {
+    '@type': 'CreativeWork',
+    '@id': url + '#project',
+    name: p.title,
+    url,
+    description: p.summary,
+    keywords: p.stack.join(', '),
+    creator: { '@id': new URL('/#person', Astro.site).href },
+    ...(code ? { sameAs: code.href } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: new URL('/projects/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: p.title, item: url },
+    ],
+  },
+];
+---
+<Base title={`${p.title} · Project`} description={p.summary} schema={schema}>
+  <div class="band" style="padding:56px 0 48px">
+    <div class="wrap">
+      <p class="muted" style="margin:0 0 12px"><a href="/projects/">Projects</a> · {p.when}</p>
+      <h1 style="margin-bottom:12px">{p.title}</h1>
+      <p class="tag" style="margin:0 0 12px">{p.tag}</p>
+      <p class="lead muted" style="max-width:40em;margin:0">{p.summary}</p>
+      {p.links.length > 0 && <div class="btns">{p.links.map((l, i) => <a class={i === 0 ? 'btn primary' : 'btn ghost'} href={l.href}>{l.label}</a>)}</div>}
+    </div>
+  </div>
+  <section style="padding-top:48px">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px">
+      <div>
+        <h2 style="font-size:28px">What it does</h2>
+        <ul style="padding-left:1.1em">{p.points.map((pt) => <li style="margin:.5em 0">{pt}</li>)}</ul>
+      </div>
+      <div>
+        <h2 style="font-size:28px">Built with</h2>
+        <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 style="font-size:28px">My notes on {p.title}</h2>
+      {posts.length ? <PostList posts={posts} /> : <p class="muted">No posts on this project yet. Follow along to catch the write-up.</p>}
+      <Subscribe />
+      <p><a href="/projects/">← All projects</a></p>
+    </div>
+  </section>
+</Base>

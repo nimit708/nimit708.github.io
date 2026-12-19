@@ -2,6 +2,8 @@
 title: "Introducing QuantumOps: CI/CD for quantum code, with post-quantum crypto checks for your AWS Terraform"
 description: "QuantumOps is an open-source CLI, GitHub Actions gate and Claude plugin. It tests Qiskit circuits, catches circuit-cost regressions in pull requests, and flags quantum-vulnerable crypto in code and Terraform."
 date: 2026-12-15
+kind: Project notes
+project: quantumops
 tags: [Quantum, DevOps, Post-quantum cryptography, AWS, Claude]
 ---
 
