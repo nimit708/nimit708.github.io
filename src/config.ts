@@ -18,7 +18,7 @@ export const ADS = {
   slots: { inArticle: '', sidebar: '' },
   // Shows a dashed "Ad space" box where ads will go while adsenseClient is empty.
   // Set to false before going live if you are not running ads yet.
-  showPlaceholders: true,
+  showPlaceholders: false,
 };
 
 // Likes and comments on blog posts, powered by giscus (GitHub Discussions).
