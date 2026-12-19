@@ -50,7 +50,7 @@ const schema = [
     <div class="wrap">
       <p class="muted" style="margin:0 0 12px">
         <a href="/blog/">Blog</a> · {kind} · <time datetime={date.toISOString()}>{fmtLong(date)}</time> · {readingMinutes(post)} min read
-        {updated && <> · Updated <time datetime={updated.toISOString()}>{fmtLong(updated)}</time></>}
+        {updated && fmtLong(updated) !== fmtLong(date) && <> · Updated <time datetime={updated.toISOString()}>{fmtLong(updated)}</time></>}
       </p>
       <h1 style="max-width:20em;margin:0">{title}</h1>
     </div>
