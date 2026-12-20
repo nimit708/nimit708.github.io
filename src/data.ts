@@ -25,7 +25,7 @@ export const projects = [
     stack: ['Atlassian Forge', 'Rovo agent', 'MCP', 'Jira REST API', 'React (UI Kit)', 'JavaScript'],
     links: [
       { label: 'GitHub', href: 'https://github.com/nimit708/release-readiness' },
-      { label: 'Write-up', href: '/blog/release-readiness-for-jira/' },
+      { label: 'Launch post', href: '/blog/release-readiness-for-jira/' },
       { label: 'Devpost', href: 'https://devpost.com/software/release-readiness' },
       { label: 'Demo video', href: 'https://www.youtube.com/watch?v=1sev-cpx7i4' },
     ],
