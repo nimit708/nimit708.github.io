@@ -23,7 +23,7 @@ Release Readiness gives each release a verdict (**Ready**, **At risk** or **Not 
 
 There are three ways to use it, all backed by the same engine:
 
-- **Rovo agent:** ask in plain English, for example *“Which of our upcoming releases are at risk?”* or *“What is blocking Checkout 4.2?”*. It finds the release, runs the checks and explains the result.
+- **Rovo agent:** ask in plain English, for example *“Which of our upcoming releases are at risk?”* or *“What is blocking Mortgages 4.2?”*. It finds the release, runs the checks and explains the result.
 - **Jira project page:** pick a release, click *Check readiness*, and see the verdict, the findings, the test gates and a ticket table.
 - **MCP tools:** the same checks are exposed through `rovo:mcp`, so other AI agents can call them.
 
