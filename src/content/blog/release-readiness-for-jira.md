@@ -13,7 +13,7 @@ You can [watch the demo](https://www.youtube.com/watch?v=1sev-cpx7i4), read the 
 
 ## Why I built it
 
-As a DevOps engineer I’ve sat through a lot of release go/no-go calls, and they tend to go the same way. The release manager asks each team “are we ready?”. Someone shares a screenshot of a green regression run. Nobody checks whether code was merged *after* that run. The decision ends up resting on chasing people and on memory.
+Release go/no-go calls tend to go the same way. The release manager asks each team “are we ready?”. Someone shares a screenshot of a green regression run. Nobody checks whether code was merged *after* that run. The decision ends up resting on chasing people and on memory.
 
 The frustrating part is that almost every fact you need is already in Jira: which tickets are in the release, which are blocked, which bugs are still open, whether the test gates were signed off. Nobody had joined them up into one answer you can trust. This year’s Codegeist theme, *build with context, ship with confidence*, described that problem exactly.
 
@@ -23,7 +23,7 @@ Release Readiness gives each release a verdict (**Ready**, **At risk** or **Not 
 
 There are three ways to use it, all backed by the same engine:
 
-- **Rovo agent:** ask in plain English, for example *“Which of our upcoming releases are at risk?”* or *“What is blocking Mortgages 4.2?”*. It finds the release, runs the checks and explains the result.
+- **Rovo agent:** ask in plain English, for example *“Which of our upcoming releases are at risk?”* or *“What is blocking Checkout 4.2?”*. It finds the release, runs the checks and explains the result.
 - **Jira project page:** pick a release, click *Check readiness*, and see the verdict, the findings, the test gates and a ticket table.
 - **MCP tools:** the same checks are exposed through `rovo:mcp`, so other AI agents can call them.
 
@@ -40,7 +40,7 @@ It also works across releases and over time:
 - **Stale work:** tickets with no updates, or stuck in one status. The limit tightens as release day gets closer: 10 working days, then 5, then 2.
 - **Test gates:** regression, backout and volumetric testing (a hotfix needs only regression and backout). A gate passes only when its ticket is Done, evidence is attached, someone has commented “Signed off”, **and the evidence is newer than the last code change**.
 
-That last rule is the one I’m proudest of. A green regression run means nothing if code landed after it, and I’ve seen exactly that slip through real go/no-go calls.
+That last rule is the one I’m proudest of. A green regression run means nothing if code landed after it, so the gate compares the evidence’s timestamp with the latest code change instead of trusting a screenshot.
 
 ## How the score works
 
