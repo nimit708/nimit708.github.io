@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { SITE, NEWSLETTER } from '../config';
+const feed = new URL('/rss.xml', Astro.site).href;
+const enc = encodeURIComponent(feed);
+const readers = [
+  { name: 'Feedly', href: `https://feedly.com/i/subscription/feed/${enc}` },
+  { name: 'Inoreader', href: `https://www.inoreader.com/feed/${enc}` },
+  { name: 'NewsBlur', href: `https://www.newsblur.com/?url=${enc}` },
+];
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base title="Follow by RSS" description={`Follow ${SITE.name}’s blog in any feed reader app. Copy the feed link or open it in Feedly or Inoreader.`}>
+  <div class="band" style="padding:56px 0 48px">
+    <div class="wrap">
+      <h1 style="margin-bottom:12px">Follow the blog by RSS</h1>
+      <p class="lead muted" style="max-width:40em;margin:0">RSS lets a reader app show you every new post as soon as it’s published. It’s free, there’s no sign-up here, and you can stop any time by removing the feed from your app.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:40px">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 48px;align-items:start">
+      <div class="card">
+        <h2 style="font-size:26px">Your feed link</h2>
+        <p class="muted" style="font-size:15px">Paste this into any feed reader app.</p>
+        <div class="feed-copy">
+          <input id="feed-url" type="text" readonly value={feed} aria-label="Feed link" />
+          <button id="copy-feed" type="button" class="btn primary">Copy link</button>
+        </div>
+        <p id="copy-msg" class="muted" role="status" style="font-size:14px;min-height:1.4em;margin:8px 0 0"></p>
+
+        <h3 style="margin-top:20px">Or open it in one tap</h3>
+        <div class="btns" style="margin-top:8px">
+          {readers.map((r) => <a class="btn outline" href={r.href} rel="noopener">{r.name}</a>)}
+        </div>
+        <p class="muted" style="font-size:14px;margin-top:16px">On iPhone, apps like NetNewsWire or Reeder work too: tap “Copy link”, then add a feed in the app and paste.</p>
+      </div>
+
+      <div>
+        <h2 style="font-size:26px">How it works</h2>
+        <ol class="steps">
+          <li><b>Pick a reader app.</b> Feedly and Inoreader are free and work on your phone and in a browser.</li>
+          <li><b>Add the feed.</b> Use a one-tap button, or copy the link and paste it into the app’s “Add feed” or “Follow” box.</li>
+          <li><b>Read new posts there.</b> Each new post appears in your app automatically, alongside any other blogs you follow.</li>
+        </ol>
+        {NEWSLETTER.buttondownUsername
+          ? <p>Prefer email? <a href="/blog/#subscribe">Get the weekly newsletter</a> instead.</p>
+          : <p>Don’t use a reader app? You can also follow along on <a href={SITE.linkedin}>LinkedIn</a>.</p>}
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>What you’ll get</h2><a href="/blog/">All posts →</a></div>
+      <p class="muted" style="margin-top:-12px">The latest posts in the feed:</p>
+      <PostList posts={posts} />
+    </div>
+  </section>
+
+  <script is:inline>
+  {
+    const btn = document.getElementById('copy-feed');
+    const input = document.getElementById('feed-url');
+    const msg = document.getElementById('copy-msg');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(input.value);
+        msg.textContent = 'Copied. Now paste it into your reader app.';
+      } catch {
+        input.select();
+        msg.textContent = 'Press and hold the link above to copy it.';
+      }
+    });
+  }
+  </script>
+</Base>
