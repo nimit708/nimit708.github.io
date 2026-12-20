@@ -1,12 +1,35 @@
 export const stats = [
   { n: '5 yrs', l: 'in banking technology' },
-  { n: '4', l: 'side projects shipped' },
+  { n: '5', l: 'side projects shipped' },
   { n: 'Semi-finalist', l: 'AWS 10,000 AI Challenge' },
   { n: 'v0.2.5', l: 'QuantumOps, live on the Claude plugin marketplace' },
 ];
 
 // Personal and hackathon projects only. Add new ones to this list.
 export const projects = [
+  {
+    slug: 'release-readiness',
+    title: 'Release Readiness',
+    when: 'December 2026',
+    tag: 'Atlassian Codegeist 2026',
+    summary:
+      'A Forge app and Rovo agent for Jira that answers “is this release ready to ship on its date?” with a verdict, a score out of 100 and a linked finding for every problem.',
+    points: [
+      'Checks every ticket in a Jira release: blocked work, open bugs, overdue, unfinished and stale tickets, plus work moved out of the release.',
+      'Test gates (regression, backout, volumetric) pass only when Done, evidenced, signed off and newer than the last code change.',
+      'Code decides the verdict and score, covered by 18 unit tests; the Rovo agent only explains, with a link for every claim.',
+      'Three ways in: a Rovo agent, a Jira project page and MCP tools, all backed by the same engine.',
+      'Upcoming-releases overview, hourly re-checks, a readiness trend chart and email alerts when a release slips.',
+      'Runs entirely on Atlassian Forge: no outside servers, and no data leaves the Jira site.',
+    ],
+    stack: ['Atlassian Forge', 'Rovo agent', 'MCP', 'Jira REST API', 'React (UI Kit)', 'JavaScript'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/nimit708/release-readiness' },
+      { label: 'Write-up', href: '/blog/release-readiness-for-jira/' },
+      { label: 'Devpost', href: 'https://devpost.com/software/release-readiness' },
+      { label: 'Demo video', href: 'https://www.youtube.com/watch?v=1sev-cpx7i4' },
+    ],
+  },
   {
     slug: 'quantumops',
     title: 'QuantumOps',
