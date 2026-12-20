@@ -9,8 +9,8 @@ const u = NEWSLETTER.buttondownUsername;
     <form action={`https://buttondown.com/api/emails/embed-subscribe/${u}`} method="post" target="_blank" class="news-form">
       <label for="n-email" class="sr">Email address</label>
       <input id="n-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email" />
-      <input type="hidden" name="tag" value="weekly" />
       <button type="submit" class="btn primary">Subscribe weekly</button>
     </form>
+    <p class="muted" style="font-size:14px;margin:12px 0 0">Buttondown sends a confirmation email first. Prefer a feed reader? <a href="/feed/">Follow by RSS</a>.</p>
   </section>
 )}

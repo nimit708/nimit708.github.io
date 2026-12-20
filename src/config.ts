@@ -33,5 +33,5 @@ export const COMMENTS = {
 // Weekly newsletter, powered by Buttondown. Put your Buttondown username here
 // once the account exists — the signup form stays hidden until then.
 export const NEWSLETTER = {
-  buttondownUsername: '',
+  buttondownUsername: 'nimitsharma',
 };
