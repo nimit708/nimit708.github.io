@@ -103,7 +103,9 @@ export const projects = [
       'Real-time observability shows every detection, decision and action as it happens.',
     ],
     stack: ['Amazon Bedrock', 'Lambda', 'Step Functions', 'CloudWatch', 'Python'],
-    links: [] as { label: string; href: string }[], // e.g. { label: 'GitHub', href: '...' }
+    links: [
+      { label: 'Project write-up on AWS Builder Center', href: 'https://builder.aws.com/content/3ABR9suLqQKaASR1RaDyAqwvEKi/aideas-zero-incident' },
+    ],
   },
 ];
 
